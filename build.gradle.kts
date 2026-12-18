@@ -4,6 +4,8 @@ plugins {
     alias(libs.plugins.kotlin.multiplatform) apply false
     alias(libs.plugins.kotlin.serialization) apply false
     alias(libs.plugins.compose.compiler) apply false
+    alias(libs.plugins.kotlin.jvm) apply false
+    alias(libs.plugins.compose.multiplatform) apply false
 }
 
 // ---- 内嵌 Tailscale（iOS）：把 ./tsnetgo 用 gomobile 编成 Tsnetgo.xcframework ----

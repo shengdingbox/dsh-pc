@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; connect-src 'none'">
+  <title>Whaleness</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient-grid"></div>
+      <img class="ambient-ocean" src="assets/ocean-surface.webp" alt="">
+      <div class="ambient-glow"></div>
+    </div>
+
+    <header class="window-bar">
+      <div class="window-brand">
+        <img src="assets/mark.svg" alt="" class="brand-mark">
+        <span class="brand-name">whaleness</span>
+        <span class="brand-badge">WINDOWS</span>
+      </div>
+      <div class="window-bar-right no-drag">
+        <div class="titlebar-status" id="titlebar-status"></div>
+      </div>
+    </header>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+          <button type="button" class="host-switcher" id="host-switcher" data-action="open-hosts"></button>
+          <button type="button" class="new-session-btn" id="new-session-btn" data-action="new-session">
+            <span class="plus-icon" id="new-session-plus"></span>
+            <span>新建会话</span>
+          </button>
+          <div class="sidebar-search">
+            <span class="search-icon" id="search-icon"></span>
+            <input id="session-search" type="search" placeholder="搜索会话" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="session-list" id="session-list"></div>
+        <div class="sidebar-footer">
+          <div class="connection-summary" id="connection-summary"></div>
+          <div class="sidebar-footer-actions">
+            <button type="button" class="footer-btn" data-action="open-settings"><span id="settings-icon"></span><span>设置</span></button>
+            <button type="button" class="footer-btn" data-action="open-hosts"><span id="hosts-icon"></span><span>主机</span></button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-area" id="main-area">
+        <section class="view onboarding-view" id="onboarding-view" hidden></section>
+        <section class="view welcome-view" id="welcome-view" hidden></section>
+        <section class="view chat-view" id="chat-view" hidden>
+          <header class="chat-header" id="chat-header"></header>
+          <div class="chat-main-row">
+            <div class="chat-body">
+              <div class="messages-scroll" id="messages-scroll">
+                <div class="messages-inner" id="messages-inner"></div>
+              </div>
+              <div class="pending-cards" id="pending-cards"></div>
+              <div class="composer-wrap">
+                <div class="pending-attachments" id="pending-attachments" hidden></div>
+                <div class="composer-glass">
+                  <textarea id="composer-input" rows="1" placeholder="描述你想要构建的内容…" spellcheck="false"></textarea>
+                  <div class="composer-toolbar">
+                    <div class="composer-tools-left">
+                      <button type="button" class="icon-btn" id="attach-btn" title="添加图片"></button>
+                      <button type="button" class="pill-btn" id="model-pill" title="查看会话信息"></button>
+                      <button type="button" class="pill-btn" id="mode-btn" title="发送模式：排队 / 插话"></button>
+                    </div>
+                    <div class="composer-tools-right">
+                      <span class="composer-status" id="composer-status"></span>
+                      <button type="button" class="round-btn stop" id="stop-btn" title="停止生成" hidden></button>
+                      <button type="button" class="round-btn send" id="send-btn" title="发送 (Enter)"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <aside class="info-drawer" id="info-drawer" hidden></aside>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="modal-root"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+    <div id="lightbox" class="lightbox" hidden></div>
+  </div>
+
+  <script src="markdown.js"></script>
+  <script src="protocol.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

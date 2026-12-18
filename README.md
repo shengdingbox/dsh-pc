@@ -8,6 +8,8 @@
 
 **Native Android and iOS apps with core business logic shared through Kotlin Multiplatform.**
 
+> **Continuation notice** — This repository ([shengdingbox/dsh-pc](https://github.com/shengdingbox/dsh-pc)) is a continuation of the original [Clarklevis1995/dsh-mobile](https://github.com/Clarklevis1995/dsh-mobile). It keeps the original Android and iOS clients and additionally provides a standalone **Windows PC** desktop build (`desktopApp`), compiled and packaged separately by GitHub Actions.
+
 Connect to DeepSeek Harness through Mobile Gateway to access workspaces, live conversations, Agent traces, plugins, scheduled tasks, and files from your phone, tablet, or foldable.
 
 Website: [Whaleness](https://clarklevis1995.github.io/dsh-mobile/)
@@ -34,6 +36,7 @@ Whaleness is an independently developed third-party native mobile client for Dee
 - `shared` is the source of truth for shared business state, including protocol handling, state machines, reducers, projections, and synchronization.
 - `androidApp` implements the Android app with Kotlin, Jetpack Compose, and OkHttp.
 - `DeepSeekHarnessMobile` builds the iOS interface with SwiftUI/UIKit and accesses shared logic through a Kotlin/Native framework.
+- `desktopApp` implements the separately compiled **Windows PC** client with Kotlin and Compose Multiplatform, reusing the shared JVM target. The Windows build and installers are produced by the [Windows PC workflow](.github/workflows/windows-pc.yml).
 
 Both apps connect to Harness over WebSocket through [`dsh-plugin-mobile-gateway`](https://github.com/Clarklevis1995/dsh-plugin-mobile-gateway). Both control and conversation traffic use WebSocket; native WebRTC transport is currently removed. Networking, secure storage, files, images, lifecycle handling, and background execution use native platform APIs. Business rules are consolidated in `shared/commonMain` wherever practical.
 
@@ -58,9 +61,10 @@ Join the Whaleness beta WeChat group 2 to share feedback, discuss your experienc
 
 | Platform / module | Status | Main components |
 | --- | --- | --- |
-| KMP `shared` | Used by Android and iOS | Gateway protocol, stores/reducers, conversation and trace projections, history synchronization, questions/approvals, session control, workspace file state, and code preview support |
+| KMP `shared` | Used by Android, iOS, and Windows PC | Gateway protocol, stores/reducers, conversation and trace projections, history synchronization, questions/approvals, session control, workspace file state, and code preview support |
 | Android | Native client available | Jetpack Compose, OkHttp WebSocket, DataStore for non-sensitive settings, Keystore for credentials, CameraX/ML Kit QR scanning, foreground service, attachment cache, file downloads, and previews |
 | iOS | Native client available | SwiftUI/UIKit, URLSession WebSocket, UserDefaults for non-sensitive settings, Keychain for credentials, QR pairing, background execution, attachments, and workspace files |
+| Windows PC | Separate desktop build available | Compose Multiplatform desktop client (`desktopApp`), JDK 17, portable app folder and MSI installer built by GitHub Actions |
 
 > Android and iOS each have their own native UI and platform integrations. Features and interactions are being aligned, while some system-level behavior differs between platforms.
 
@@ -371,6 +375,20 @@ Each platform handles secure storage, image processing, temporary files, system 
 - An iOS 16.1+ simulator or physical device.
 - Android SDK: the Xcode build phase invokes Gradle to compile the KMP framework.
 - An available Metal toolchain, which the build phase locates automatically.
+
+### Windows PC
+
+- Windows 10/11 and JDK 17 (including `jpackage` and `jlink`).
+- Build the portable app and MSI installer from the repository root:
+
+  ```powershell
+  .\gradlew.bat :desktopApp:createDistributable :desktopApp:packageMsi --no-configuration-cache
+  ```
+
+- Outputs:
+  - Portable app folder: `desktopApp/build/compose/binaries/main/app/`
+  - MSI installer: `desktopApp/build/compose/binaries/main/msi/`
+- The GitHub Actions workflow [`windows-pc.yml`](.github/workflows/windows-pc.yml) builds both artifacts on `windows-latest` and publishes them as workflow artifacts; pushing a `v*` tag also attaches them to a GitHub Release.
 
 ## Run Android
 

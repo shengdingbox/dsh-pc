@@ -1,0 +1,8 @@
+{
+  "name": "whaleness-desktop-smoke-mock",
+  "private": true,
+  "description": "桌面端冒烟验证用 Mock Mobile Gateway（可选，JVM 集成测试不依赖它）",
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

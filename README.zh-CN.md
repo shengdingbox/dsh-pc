@@ -8,6 +8,8 @@
 
 **使用 Kotlin Multiplatform 共享核心逻辑，为 Android 与 iOS 提供原生移动端体验。**
 
+> **延续说明** — 本仓库（[shengdingbox/dsh-pc](https://github.com/shengdingbox/dsh-pc)）是原仓库 [Clarklevis1995/dsh-mobile](https://github.com/Clarklevis1995/dsh-mobile) 的延续。仓库保留原有 Android 与 iOS 客户端，并在此基础上单独编译打包 **Windows PC** 桌面客户端（`desktopApp`），由 GitHub Actions 分别构建免安装版与 MSI 安装包。
+
 通过 Mobile Gateway 在手机、平板和折叠屏设备上访问 DeepSeek Harness 的工作区、实时对话、Agent 轨迹、插件、定时任务与文件。
 
 官方网站：[Whaleness](https://clarklevis1995.github.io/dsh-mobile/)

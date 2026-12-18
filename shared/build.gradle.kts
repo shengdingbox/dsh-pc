@@ -9,6 +9,7 @@ plugins {
 }
 
 kotlin {
+    jvmToolchain(17)
     android {
         namespace = "com.clarklevis.dsh.shared"
         compileSdk = 36
@@ -18,6 +19,8 @@ kotlin {
             jvmTarget.set(JvmTarget.JVM_17)
         }
     }
+
+    jvm()
 
     val iosTargets = listOf(
         iosX64(),
@@ -47,6 +50,7 @@ kotlin {
 
 dependencies {
     add("kspAndroid", libs.room.compiler)
+    add("kspJvm", libs.room.compiler)
     add("kspIosX64", libs.room.compiler)
     add("kspIosArm64", libs.room.compiler)
     add("kspIosSimulatorArm64", libs.room.compiler)

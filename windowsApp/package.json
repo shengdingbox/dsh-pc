@@ -1,0 +1,19 @@
+{
+  "name": "whaleness-windows",
+  "productName": "Whaleness",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Whaleness Windows 桌面客户端：通过 Mobile Gateway 连接 DeepSeek Harness",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "44.11.5"
+  }
+}

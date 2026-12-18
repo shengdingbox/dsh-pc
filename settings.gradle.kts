@@ -34,3 +34,4 @@ rootProject.name = "dsh-mobile-kmm"
 
 include(":shared")
 include(":androidApp")
+include(":desktopApp")
